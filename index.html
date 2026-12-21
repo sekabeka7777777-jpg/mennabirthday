@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>To Menna ❤️</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Tahoma, sans-serif;
+}
+
+body {
+    background: #100b0d;
+    color: white;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* الخلفية */
+
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+    radial-gradient(circle at top, #551c30, transparent 65%),
+    linear-gradient(135deg, #100b0d, #240d18);
+    z-index: -1;
+}
+
+/* الشاشات */
+
+.screen {
+    min-height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    animation: fade 1s ease;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.box {
+    width: 100%;
+    max-width: 500px;
+    padding: 40px 25px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid #79344d;
+    border-radius: 25px;
+    box-shadow: 0 0 40px #6b183b33;
+}
+
+h1 {
+    color: #e9b8c7;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #e9b8c7;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #e6d4da;
+    line-height: 2;
+    font-size: 17px;
+}
+
+button {
+    border: none;
+    padding: 14px 35px;
+    border-radius: 30px;
+    font-size: 17px;
+    cursor: pointer;
+    margin: 12px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+}
+
+.primary {
+    background: #8e2949;
+    color: white;
+}
+
+.secondary {
+    background: #e8cbd4;
+    color: #421628;
+}
+
+/* شاشة الباسورد */
+
+input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #b46b83;
+    background: #1b1016;
+    color: white;
+    text-align: center;
+    font-size: 20px;
+    margin: 20px 0;
+    outline: none;
+}
+
+#error {
+    color: #ff9bb5;
+    font-size: 14px;
+}
+
+/* زر الهروب */
+
+#noButton {
+    background: #e8cbd4;
+    color: #421628;
+    position: relative;
+    z-index: 10;
+}
+
+/* شاشة الرسالة */
+
+#messageScreen {
+    overflow-y: auto;
+    align-items: flex-start;
+}
+
+.messageBox {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 40px 30px;
+    background: linear-gradient(145deg, #f6e9ed, #ead4dc);
+    border-radius: 25px;
+    color: #47192b;
+    box-shadow: 0 0 40px #8e294955;
+    animation: fade 1.5s ease;
+}
+
+.messageBox h1 {
+    color: #761d3d;
+    font-size: 35px;
+}
+
+.messageBox p {
+    color: #502b3b;
+    font-size: 18px;
+    line-height: 2.3;
+    text-align: center;
+}
+
+.divider {
+    width: 100px;
+    height: 3px;
+    background: #a34262;
+    margin: 25px auto;
+    border-radius: 10px;
+}
+
+.end {
+    margin-top: 30px;
+    color: #8e2949;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+/* الزينة */
+
+.decoration {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    animation: float 7s linear forwards;
+    pointer-events: none;
+    z-index: 20;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:600px) {
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .messageBox {
+        padding: 30px 20px;
+    }
+
+    .messageBox p {
+        font-size: 16px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<!-- شاشة الباسورد -->
+
+<div class="screen active" id="lockScreen">
+
+    <div class="box">
+
+        <div class="decoration">🔐❤️</div>
+
+        <h1>في حاجة مخصوص ليكي</h1>
+
+        <p>بس الأول محتاجين نتأكد إنك منة 😂</p>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="اكتبي الباسورد"
+        >
+
+        <br>
+
+        <button class="primary" onclick="unlock()">
+            دخول ❤️
+        </button>
+
+        <p id="error"></p>
+
+    </div>
+
+</div>
+
+
+<!-- شاشة الاختيارات -->
+
+<div class="screen" id="welcomeScreen">
+
+    <div class="box">
+
+        <div class="decoration">💌✨</div>
+
+        <h1>ليكي رسالة من بلال ❤️</h1>
+
+        <p>
+            في رسالة صغيرة كده معمولالك مخصوص...
+            <br>
+            تحبي تشوفيها؟
+        </p>
+
+        <br>
+
+        <button class="primary" onclick="goReady()">
+            أشوف ❤️
+        </button>
+
+        <button id="noButton">
+            مش هشوف 😂
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- شاشة الاستعداد -->
+
+<div class="screen" id="readyScreen">
+
+    <div class="box">
+
+        <div class="decoration">🥹🎀</div>
+
+        <h1>جاهزة؟</h1>
+
+        <p>
+            أتمنى تكوني مستعدة للكلام ده...
+            <br>
+            عشان المرة دي مفيش هزار 😂❤️
+        </p>
+
+        <br>
+
+        <button class="primary" onclick="openMessage()">
+            آه ❤️
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- الرسالة الرئيسية -->
+
+<div class="screen" id="messageScreen">
+
+    <div class="messageBox">
+
+        <div class="decoration" style="text-align:center">
+            🎂 🎀 ❤️
+        </div>
+
+        <h1 style="text-align:center">
+            كل سنة وانتي طيبة يا منة ❤️
+        </h1>
+
+        <div class="divider"></div>
+
+        <p>
+
+            كل سنه وانتي طيبه يا منه ويارب تكون سنه جميله بالنسبالك،
+            
+            وعايز اعرفك ان وجودك جمبي كان احسن حاجه حصلتلي من وقت كبير اوي،
+
+            وحابب بردو اعرفك انك بقيتي من احسن الشخصيات الي في حياتي،
+
+            ربنا يجعلنا دايما في ضهر بعض ومع بعض دايما،
+
+            وفي الاخر حابب اقول اجمد واحلى من يتم 19 سنه شوفتو 😂❤️
+
+            واحلى كل سنه وانتي طيبه وربنا يجعل حياتك كلها سعاده وسطنا ووسط اهلك،
+
+            وتحققي كل الي نفسك فيه وزياده،
+
+            وافضل افتخر بإنجازاتك الي ان شاء الله مش هتخلص.
+
+        </p>
+
+        <div class="divider"></div>
+
+        <p class="end">
+
+            Happy 19th Birthday Menna! 🎂
+
+            <br><br>
+
+            ربنا يخليكي ليا يا صاحبتي 🫂❤️
+
+            <br>
+
+            Best Friends Forever ♾️
+
+        </p>
+
+        <div class="decoration" style="text-align:center; margin-top:30px">
+            🥳🎈💗✨
+        </div>
+
+        <div style="text-align:center">
+            <p style="font-size:14px">
+                Made with ❤️ by Belal Osama
+            </p>
+        </div>
+
+        <div style="text-align:center; margin-top:20px">
+            <button class="primary" onclick="toggleMusic()" id="musicButton">
+                🔊 إيقاف الموسيقى
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- الموسيقى -->
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+// تغيير الشاشات
+
+function showScreen(id) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+}
+
+
+// الباسورد
+
+function unlock() {
+
+    let pass = document.getElementById("password").value;
+
+    if(pass === "27032008") {
+
+        showScreen("welcomeScreen");
+
+    } else {
+
+        document.getElementById("error").innerText =
+        "الباسورد غلط يا منة 😂";
+
+    }
+
+}
+
+
+// Enter
+
+document.getElementById("password").addEventListener("keypress", function(e) {
+
+    if(e.key === "Enter") {
+        unlock();
+    }
+
+});
+
+
+// اختيار أشوف
+
+function goReady() {
+
+    showScreen("readyScreen");
+
+}
+
+
+// زر مش هشوف الهارب
+
+const noButton = document.getElementById("noButton");
+
+function moveButton() {
+
+    let maxX = window.innerWidth - noButton.offsetWidth - 20;
+    let maxY = window.innerHeight - noButton.offsetHeight - 20;
+
+    let x = Math.random() * maxX;
+    let y = Math.random() * maxY;
+
+    noButton.style.position = "fixed";
+
+    noButton.style.left = Math.max(10, x) + "px";
+    noButton.style.top = Math.max(10, y) + "px";
+
+}
+
+noButton.addEventListener("mouseenter", moveButton);
+
+noButton.addEventListener("touchstart", function(e) {
+
+    e.preventDefault();
+    moveButton();
+
+});
+
+noButton.addEventListener("click", function(e) {
+
+    e.preventDefault();
+    moveButton();
+
+});
+
+
+// فتح الرسالة
+
+function openMessage() {
+
+    showScreen("messageScreen");
+
+    document.body.style.overflow = "hidden";
+
+    let music = document.getElementById("music");
+
+    music.play().catch(() => {
+        document.getElementById("musicButton").innerText =
+        "🎵 اضغطي لتشغيل الموسيقى";
+    });
+
+    createCelebration();
+
+}
+
+
+// الموسيقى
+
+function toggleMusic() {
+
+    let music = document.getElementById("music");
+    let btn = document.getElementById("musicButton");
+
+    if(music.paused) {
+
+        music.play();
+
+        btn.innerText = "🔊 إيقاف الموسيقى";
+
+    } else {
+
+        music.pause();
+
+        btn.innerText = "🎵 تشغيل الموسيقى";
+
+    }
+
+}
+
+
+// الزينة المتحركة
+
+function createCelebration() {
+
+    const symbols = ["❤️", "🎉", "✨", "🎂", "💗", "🎈"];
+
+    setInterval(() => {
+
+        let item = document.createElement("div");
+
+        item.className = "floating";
+
+        item.innerText = symbols[
+            Math.floor(Math.random() * symbols.length)
+        ];
+
+        item.style.left = Math.random() * 100 + "vw";
+
+        item.style.fontSize = (20 + Math.random() * 20) + "px";
+
+        item.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+        document.body.appendChild(item);
+
+        setTimeout(() => {
+            item.remove();
+        }, 8000);
+
+    }, 500);
+
+}
+
+</script>
+
+</body>
+</html>
